@@ -115,7 +115,7 @@ def install():
         ".config/herdr/config.toml": "herdr/config.toml",
     }
     for target in (
-        ".codex/AGENTS.md", ".claude/CLAUDE.md", ".config/opencode/AGENTS.md",
+        ".codex/AGENTS.md", ".claude/AGENTS.md", ".config/opencode/AGENTS.md",
         ".cursor/rules/session-tasks.md", ".gemini/config/rules/session-tasks.md",
     ):
         paths[target] = "agents/AGENTS.md"
