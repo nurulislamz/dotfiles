@@ -15,6 +15,8 @@ return {
       },
     },
     filesystem = {
+      -- project.nvim cds to the git root on BufEnter; don't let that reset the tree root
+      bind_to_cwd = false,
       use_libuv_file_watcher = true,
       follow_current_file = { enabled = true },
       hijack_netrw_behavior = "open_current",
