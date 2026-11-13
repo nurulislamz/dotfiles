@@ -208,4 +208,4 @@ exec "$BWRAP_BIN" \
   --setenv HOME "$HOME" \
   --setenv CODEX_ACCOUNT "$ACCOUNT" \
   --chdir "$PWD" \
-  "$CODEX_BIN" --no-alt-screen "$@"
+  "$CODEX_BIN" -c 'cli_auth_credentials_store="file"' --no-alt-screen "$@"
