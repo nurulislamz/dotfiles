@@ -8,8 +8,28 @@ return {
     window = {
       mappings = {
         ["s"] = "none",
+        ["y"] = function(state)
+          local node = state.tree:get_node()
+          if not node or node.type == "message" then
+            return
+          end
+          if not state.clipboard[node.id] then
+            require("neo-tree.sources." .. state.name .. ".commands").copy_to_clipboard(state)
+          end
+          vim.fn.setreg("+", node.path)
+          if vim.env.TMUX then
+            pcall(vim.fn.system, { "tmux", "load-buffer", "-" }, node.path)
+          end
+        end,
         ["<C-p>"] = { "toggle_preview", config = { use_float = true, use_snacks_image = true } },
-        ["<C-l>"] = "focus_preview",
+        ["<C-l>"] = function()
+          local preview = require("neo-tree.sources.common.preview")
+          if preview.is_active() then
+            preview.focus()
+          else
+            vim.cmd("TmuxNavigateRight")
+          end
+        end,
         ["<C-s>"] = "open_leftabove_vs",
         ["<C-v>"] = "open_split",
         ["<C-CR>"] = "open_tabnew",
