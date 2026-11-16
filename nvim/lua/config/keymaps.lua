@@ -54,7 +54,7 @@ do
     local snacks = require("snacks")
 
     map("n", "<leader>e", "<cmd>Neotree toggle reveal<cr>", { desc = "Toggle File Explorer" })
-    map("n", "-", "<cmd>Neotree reveal<cr>", { desc = "Reveal current file in explorer" })
+    map("n", "-", "<cmd>Neotree position=current reveal<cr>", { desc = "Reveal current file in explorer" })
 
     -- Custom Unified Window/Buffer Management (Tmux Synergy)
     map("n", '<leader>"', "<cmd>split<CR>", { desc = "Split horizontal" })
