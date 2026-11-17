@@ -1,5 +1,5 @@
 #!/bin/sh
-# Checks herdr/nav.sh picks send-keys, focus or the sidebar, using fake herdr and tmux.
+# Checks herdr/nav.sh picks send-keys or focus, using fake herdr.
 set -eu
 dir=$(mktemp -d)
 trap 'rm -rf "$dir"' EXIT
@@ -12,13 +12,9 @@ case "$1 $2" in
 *) echo "herdr $*" >> "$LOG" ;;
 esac
 FAKE
-cat > "$dir/tmux" <<'FAKE'
-#!/bin/sh
-if [ "$1" = list-panes ]; then printf '%b' "$PANES"; else echo "tmux $*" >> "$LOG"; fi
-FAKE
-chmod +x "$dir/herdr" "$dir/tmux"
-export HERDR_BIN_PATH="$dir/herdr" PATH="$dir:$PATH" LOG="$dir/log"
-export CHANGED=true PANES='111 herdr %1\n011 herdr %2\n111 zsh %3\n'
+chmod +x "$dir/herdr"
+export HERDR_BIN_PATH="$dir/herdr" LOG="$dir/log"
+export CHANGED=true
 script=$(dirname "$0")/../../herdr/nav.sh
 
 check() { # fg agent direction key expected
@@ -37,11 +33,5 @@ check claude '"claude"' down ctrl+j "herdr pane send-keys w1:p1 ctrl+j"
 check claude '"claude"' left ctrl+h "$focus left"
 
 CHANGED=false
-check zsh null left ctrl+h "$focus left
-tmux send-keys -t %1 C-a w"
-check zsh null right ctrl+l "$focus right"
-PANES='111 herdr %1\n111 herdr %2\n'
-check zsh null left ctrl+h "$focus left"
-PANES='111 zsh %3\n'
 check zsh null left ctrl+h "$focus left"
 echo ok
