@@ -17,5 +17,13 @@ printf '%s' "$info" | jq -r '.result.process_info.foreground_processes[].name' |
 if [ -n "$pass" ]; then
     "$herdr" pane send-keys "$pane" "$key"
 else
-    "$herdr" pane focus --current --direction "$direction" >/dev/null
+    moved=$("$herdr" pane focus --current --direction "$direction") || exit 1
+    if { [ "$direction" = left ] || [ "$direction" = right ]; } && [ "$(printf '%s' "$moved" | jq -r .result.focus.changed)" = false ]; then
+        # shortcut: skips multiple visible herdr panes; upgrade when herdr exposes its tmux pane.
+        target=$(tmux list-panes -a -F '#{window_active}#{?session_attached,1,0}#{pane_active} #{pane_current_command} #{pane_id}' 2>/dev/null |
+            awk '$1 == "111" && $2 == "herdr" { print $3 }')
+        if [ -n "$target" ] && [ "$(printf '%s\n' "$target" | wc -l)" -eq 1 ]; then
+            case "$direction" in left) tmux select-pane -t "$target" -L ;; right) tmux select-pane -t "$target" -R ;; esac
+        fi
+    fi
 fi

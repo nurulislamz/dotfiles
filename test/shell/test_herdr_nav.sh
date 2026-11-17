@@ -12,8 +12,13 @@ case "$1 $2" in
 *) echo "herdr $*" >> "$LOG" ;;
 esac
 FAKE
-chmod +x "$dir/herdr"
-export HERDR_BIN_PATH="$dir/herdr" LOG="$dir/log"
+cat > "$dir/tmux" <<'FAKE'
+#!/bin/sh
+if [ "$1" = list-panes ]; then printf '%b' "$PANES"; else echo "tmux $*" >> "$LOG"; fi
+FAKE
+chmod +x "$dir/herdr" "$dir/tmux"
+export HERDR_BIN_PATH="$dir/herdr" PATH="$dir:$PATH" LOG="$dir/log"
+export PANES='111 herdr %1\n'
 export CHANGED=true
 script=$(dirname "$0")/../../herdr/nav.sh
 
@@ -33,5 +38,11 @@ check claude '"claude"' down ctrl+j "herdr pane send-keys w1:p1 ctrl+j"
 check claude '"claude"' left ctrl+h "$focus left"
 
 CHANGED=false
+check zsh null left ctrl+h "$focus left
+tmux select-pane -t %1 -L"
+check zsh null right ctrl+l "$focus right
+tmux select-pane -t %1 -R"
+check zsh null down ctrl+j "$focus down"
+PANES='111 herdr %1\n111 herdr %2\n'
 check zsh null left ctrl+h "$focus left"
 echo ok
