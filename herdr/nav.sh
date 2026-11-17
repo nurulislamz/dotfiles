@@ -11,8 +11,6 @@ pane=$(printf '%s' "$info" | jq -r .result.process_info.pane_id)
 pass=
 printf '%s' "$info" | jq -r '.result.process_info.foreground_processes[].name' |
     grep -qE '^g?(view|n?vim?x?)(diff)?$' && pass=1
-# ctrl+j is newline in agent prompts.
-[ "$key" = ctrl+j ] && "$herdr" pane current | jq -e '.result.pane.agent' >/dev/null && pass=1
 
 if [ -n "$pass" ]; then
     "$herdr" pane send-keys "$pane" "$key"

@@ -34,7 +34,7 @@ check nvim null left ctrl+h "herdr pane send-keys w1:p1 ctrl+h"
 check vimdiff null up ctrl+k "herdr pane send-keys w1:p1 ctrl+k"
 check nvim-helper null right ctrl+l "$focus right"
 check zsh null down ctrl+j "$focus down"
-check claude '"claude"' down ctrl+j "herdr pane send-keys w1:p1 ctrl+j"
+check claude '"claude"' down ctrl+j "$focus down"
 check claude '"claude"' left ctrl+h "$focus left"
 
 CHANGED=false
