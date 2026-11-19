@@ -27,7 +27,6 @@ return {
     build = function() require("fff.download").download_or_build_binary() end,
     opts = {
       lazy_sync = true,
-      prompt_vim_mode = true,
       keymaps = {
         select_tab = { "<C-t>", "<S-CR>" },
       },
@@ -271,7 +270,13 @@ return {
   {
     "MagicDuck/grug-far.nvim",
     cmd = { "GrugFar", "GrugFarWithin" },
-    opts = { headerMaxWidth = 80 },
+    opts = {
+      headerMaxWidth = 80,
+      keymaps = {
+        openNextLocation = { n = "j" },
+        openPrevLocation = { n = "k" },
+      },
+    },
   },
   {
     "folke/flash.nvim",
