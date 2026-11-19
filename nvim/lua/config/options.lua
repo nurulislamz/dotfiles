@@ -26,6 +26,7 @@ opt.scrolloff = 8
 opt.confirm = true
 opt.autowriteall = true
 opt.autoread = true
+opt.sessionoptions:remove("buffers")
 opt.updatetime = 300
 opt.timeoutlen = 500
 opt.conceallevel = 2
