@@ -273,6 +273,8 @@ return {
     opts = {
       headerMaxWidth = 80,
       keymaps = {
+        close = { n = "<localleader>q" },
+        qflist = { n = "<localleader>Q" },
         openNextLocation = { n = "j" },
         openPrevLocation = { n = "k" },
       },
