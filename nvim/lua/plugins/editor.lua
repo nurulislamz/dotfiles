@@ -27,6 +27,7 @@ return {
     build = function() require("fff.download").download_or_build_binary() end,
     opts = {
       lazy_sync = true,
+      prompt_vim_mode = true,
       keymaps = {
         select_tab = { "<C-t>", "<S-CR>" },
       },
