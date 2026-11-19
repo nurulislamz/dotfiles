@@ -190,6 +190,17 @@ return {
     "ahmedkhalf/project.nvim",
     config = function()
       require("project_nvim").setup({})
+      -- Keep the cwd stable until FFF closes its windows before opening the selection.
+      local project = require("project_nvim.project")
+      local on_buf_enter = project.on_buf_enter
+      local fff_open = false
+      vim.api.nvim_create_autocmd("User", {
+        pattern = { "FFFOpen", "FFFClose" },
+        callback = function(event) fff_open = event.match == "FFFOpen" end,
+      })
+      project.on_buf_enter = function()
+        if not fff_open then on_buf_enter() end
+      end
       require("telescope").load_extension("projects")
     end
   },
