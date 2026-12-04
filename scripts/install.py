@@ -75,10 +75,11 @@ def install():
         if retired.is_symlink():
             retired.unlink()
 
-    for directory in (
+    skill_homes = (
         ".agents/skills", ".codex/skills", ".claude/skills", ".cursor/skills",
         ".config/opencode/skills", ".gemini/config/skills", ".config/agents/skills",
-    ):
+    )
+    for directory in skill_homes:
         skill_link = home / directory / "workmux"
         if skill_link.is_symlink():
             skill_link.unlink()
@@ -128,6 +129,9 @@ def install():
         link(omt / ".tmux.conf", home / ".tmux.conf", backup)
     for target, source in paths.items():
         link(ROOT / source, home / target, backup)
+    for directory in skill_homes:
+        for name in ("resume-claude", "resume-codex", "resume-cursor", "resume-grok", "shared"):
+            link(ROOT / "agents/skills" / name, home / directory / name, backup)
 
     which_key = home / ".tmux/plugins/tmux-which-key"
     if which_key.is_dir():

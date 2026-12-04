@@ -130,6 +130,14 @@ class RestoreTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             for name in ("settings.json", "keymap.json", "tasks.json"):
                 self.assertEqual((home / ".config/zed" / name).resolve(), ROOT / "zed" / name)
+            for directory in (
+                ".agents/skills", ".codex/skills", ".claude/skills", ".cursor/skills",
+                ".config/opencode/skills", ".gemini/config/skills", ".config/agents/skills",
+            ):
+                for name in ("resume-claude", "resume-codex", "resume-cursor", "resume-grok", "shared"):
+                    link = home / directory / name
+                    self.assertEqual(link.resolve(), ROOT / "agents/skills" / name, link)
+            self.assertTrue((home / ".codex/skills/shared/resume-session/session_reader.py").is_file())
             self.assertFalse((home / ".codex/hooks.json").exists())
             self.assertFalse((home / ".gemini/config/hooks.json").exists())
 
