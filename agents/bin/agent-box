@@ -177,5 +177,6 @@ exec "$BWRAP_BIN" \
   --setenv AGENT_CLI_CREDENTIAL_STORE file \
   --setenv CURSOR_ACCOUNT "$ACCOUNT" \
   --setenv AGENT_ACCOUNT "$ACCOUNT" \
+  --setenv HERDR_AGENT grok \
   --chdir "$PWD" \
   "$AGENT_BIN" --auto-review --trust --approve-mcps "$@"
