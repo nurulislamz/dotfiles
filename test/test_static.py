@@ -38,7 +38,9 @@ class StaticTests(unittest.TestCase):
         for rel in (
             "tmux/.tmux.conf.local",
             "shell/.zshrc",
+            "shell/.inputrc",
             "wezterm/wezterm.lua",
+            "herdr/scroll.sh",
         ):
             self.assertNotIn(MACHINE, _read(rel), rel)
         for path in _lua_files():

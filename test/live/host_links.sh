@@ -21,5 +21,8 @@ check_link "$HOME/.config/nvim" "$ROOT/nvim" || status=1
 check_link "$HOME/.config/wezterm" "$ROOT/wezterm" || status=1
 check_link "$HOME/.config/foot" "$ROOT/foot" || status=1
 check_link "$HOME/.zshrc" "$ROOT/shell/.zshrc" || status=1
+check_link "$HOME/.inputrc" "$ROOT/shell/.inputrc" || status=1
 check_link "$HOME/.tmux.conf.local" "$ROOT/tmux/.tmux.conf.local" || status=1
+check_link "$HOME/.local/bin/herdr-nav" "$ROOT/herdr/nav.sh" || status=1
+check_link "$HOME/.local/bin/herdr-scroll" "$ROOT/herdr/scroll.sh" || status=1
 exit "$status"

@@ -20,3 +20,13 @@ set mark-symlinked-directories on
 "\e[3;5~": kill-word
 "\e[1;5C": forward-word
 "\e[1;5D": backward-word
+
+# Shift+Enter newline (matches WezTerm / Windows Terminal CSI-u)
+$if mode=vi
+    set keymap vi-insert
+    "\e[13;2u": "\C-v\C-j"
+    set keymap emacs
+    "\e[13;2u": "\C-v\C-j"
+$else
+    "\e[13;2u": "\C-v\C-j"
+$endif

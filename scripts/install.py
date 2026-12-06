@@ -106,6 +106,7 @@ def install():
         ".config/wezterm": "wezterm",
         ".config/foot": "foot",
         ".zshrc": "shell/.zshrc",
+        ".inputrc": "shell/.inputrc",
         ".tmux.conf.local": "tmux/.tmux.conf.local",
         ".config/agents/AGENTS.md": "agents/AGENTS.md",
         ".config/zed/settings.json": "zed/settings.json",
@@ -124,6 +125,7 @@ def install():
     paths[".local/bin/cursor-box"] = "agents/bin/agent-box"
     paths[".local/bin/sesh-switch"] = "tmux/sesh-switch.sh"
     paths[".local/bin/herdr-nav"] = "herdr/nav.sh"
+    paths[".local/bin/herdr-scroll"] = "herdr/scroll.sh"
     omt = ensure_oh_my_tmux(home)
     if omt is not None:
         link(omt / ".tmux.conf", home / ".tmux.conf", backup)
