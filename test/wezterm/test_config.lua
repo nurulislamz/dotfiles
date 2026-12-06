@@ -44,6 +44,9 @@ local function load_config(triple)
                 return t
             end,
             action = action_table(),
+            action_callback = function(fn)
+                return { kind = "ActionCallback", args = { fn } }
+            end,
             on = function() end,
             plugin = {
                 require = function()
@@ -95,7 +98,7 @@ for _, triple in ipairs({
     local cfg = load_config(triple)
     local tag = triple:find("windows") and "windows" or "linux"
     check(tag .. " returns table", type(cfg) == "table")
-    check(tag .. " leader a+CTRL", cfg.leader and cfg.leader.key == "a" and cfg.leader.mods == "CTRL")
+    check(tag .. " leader F12+NONE", cfg.leader and cfg.leader.key == "F12" and cfg.leader.mods == "NONE")
     check(tag .. " csi-u off", cfg.enable_csi_u_key_encoding == false)
     check(tag .. " kitty off", cfg.enable_kitty_keyboard == false)
     check(

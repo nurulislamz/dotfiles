@@ -38,7 +38,7 @@ config.force_reverse_video_cursor = true
 -- Window Configuration
 config.initial_rows = 45
 config.initial_cols = 180
-config.window_decorations = "TITLE | RESIZE"
+config.window_decorations = "INTEGRATED_BUTTONS|RESIZE"
 config.window_background_opacity = opacity
 config.window_background_image = (os.getenv("WEZTERM_CONFIG_FILE") or ""):gsub("wezterm.lua", "bg-blurred.png")
 config.window_close_confirmation = "NeverPrompt"
@@ -50,8 +50,8 @@ config.animation_fps = 60
 config.cursor_blink_rate = 250
 
 -- Tab Bar Configuration
-config.enable_tab_bar = true
-config.hide_tab_bar_if_only_one_tab = true
+config.enable_tab_bar = false
+config.hide_tab_bar_if_only_one_tab = false
 config.show_tab_index_in_tab_bar = false
 config.use_fancy_tab_bar = false
 config.colors.tab_bar = {
@@ -129,6 +129,9 @@ table.insert(config.mouse_bindings, {
 config.keys = {
     { key = "v", mods = "CTRL|SHIFT", action = act.PasteFrom("Clipboard") },
     { key = "Insert", mods = "SHIFT", action = act.PasteFrom("Clipboard") },
+    { key = "t", mods = "CTRL|SHIFT", action = act.DisableDefaultAssignment },
+    { key = "t", mods = "SUPER", action = act.DisableDefaultAssignment },
+    { key = "t", mods = "SUPER|SHIFT", action = act.DisableDefaultAssignment },
     -- Shift+Enter: send CSI-u sequence (\x1b[13;2u) for newline in agy, TUIs, and shells
     { key = "Enter", mods = "SHIFT", action = act.SendString("\x1b[13;2u") },
     { key = "CapsLock", action = act.SendKey({ key = "Escape" }) },
@@ -136,6 +139,35 @@ config.keys = {
     { key = "b", mods = "CTRL", action = act.SendString("\x02") },
     { key = "B", mods = "CTRL", action = act.SendString("\x02") },
 }
+
+for _, key in ipairs({ "UpArrow", "DownArrow", "LeftArrow", "RightArrow" }) do
+    table.insert(config.keys, {
+        key = key,
+        mods = "ALT",
+        action = wezterm.action_callback(function(window, pane)
+            window:perform_action(act.SendKey({ key = key, mods = "ALT" }), pane)
+            local id = tostring(window:window_id())
+            local timer = {}
+            local timers = wezterm.GLOBAL.bar_timers or {}
+            timers[id] = tostring(timer)
+            wezterm.GLOBAL.bar_timers = timers
+            local overrides = window:get_config_overrides() or {}
+            overrides.enable_tab_bar = true
+            window:set_config_overrides(overrides)
+            wezterm.time.call_after(3, function()
+                local timers = wezterm.GLOBAL.bar_timers or {}
+                if timers[id] ~= tostring(timer) then
+                    return
+                end
+                timers[id] = nil
+                wezterm.GLOBAL.bar_timers = timers
+                local current = window:get_config_overrides() or {}
+                current.enable_tab_bar = nil
+                window:set_config_overrides(current)
+            end)
+        end),
+    })
+end
 
 -- Pass Alt+x / Alt+0-9 through so tmux root binds can run in agent panes without prefix
 for _, key in ipairs({ "x", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9" }) do

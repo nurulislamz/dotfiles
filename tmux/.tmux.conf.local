@@ -452,6 +452,11 @@ bind -n C-j if-shell -F '#{alternate_on}' 'send-keys C-j' "if-shell \"$is_vim\" 
 bind -n C-k if-shell "$is_vim" 'send-keys C-k' 'select-pane -U' #!important
 bind -n C-l if-shell "$is_vim" 'send-keys C-l' 'select-pane -R' #!important
 bind -n 'C-\' if-shell "$is_vim" 'send-keys C-\\' 'select-pane -l' #!important
+bind -T copy-mode-vi C-h select-pane -L #!important
+bind -T copy-mode-vi C-j select-pane -D #!important
+bind -T copy-mode-vi C-k select-pane -U #!important
+bind -T copy-mode-vi C-l select-pane -R #!important
+bind -T copy-mode-vi 'C-\' select-pane -l #!important
 bind -r h select-pane -L #!important
 bind -r j select-pane -D #!important
 bind -r k select-pane -U #!important
