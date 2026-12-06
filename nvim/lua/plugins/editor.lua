@@ -189,7 +189,7 @@ return {
   {
     "ahmedkhalf/project.nvim",
     config = function()
-      require("project_nvim").setup({})
+      require("project_nvim").setup({ detection_methods = { "pattern" }, patterns = { ".git" } })
       -- Keep the cwd stable until FFF closes its windows before opening the selection.
       local project = require("project_nvim.project")
       local on_buf_enter = project.on_buf_enter

@@ -32,8 +32,9 @@ local function update()
     local dirs = {}
     for _, buf in ipairs(vim.api.nvim_list_bufs()) do
         local name = vim.api.nvim_buf_get_name(buf)
-        if vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].buftype == "" and name ~= "" then
-            dirs[vim.fs.dirname(name)] = true
+        local dir = vim.fs.dirname(name)
+        if vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].buftype == "" and name ~= "" and vim.fn.isdirectory(dir) == 1 then
+            dirs[dir] = true
         end
     end
     for dir, watcher in pairs(watchers) do

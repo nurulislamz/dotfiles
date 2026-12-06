@@ -29,6 +29,24 @@ opt.autoread = true
 opt.sessionoptions:remove("buffers")
 opt.updatetime = 300
 opt.timeoutlen = 500
+-- Keep the cursor on the cell the insert bar was on. Vim steps one left on
+-- <Esc> (Caps Lock). onemore is what lets that cell sit past the end of the line.
+opt.virtualedit = "onemore"
+local insert_bar_col
+vim.api.nvim_create_autocmd("InsertLeavePre", {
+    callback = function()
+        insert_bar_col = vim.fn.col(".")
+    end,
+})
+vim.api.nvim_create_autocmd("InsertLeave", {
+    callback = function()
+        local want = insert_bar_col
+        insert_bar_col = nil
+        if want and vim.fn.col(".") < want then
+            vim.api.nvim_win_set_cursor(0, { vim.fn.line("."), want - 1 })
+        end
+    end,
+})
 opt.conceallevel = 2
 opt.inccommand = "split"
 if vim.fn.has("nvim-0.11") == 1 then

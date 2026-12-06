@@ -137,6 +137,11 @@ return {
               pcall(vim.api.nvim_set_current_win, win)
             end
           end
+          for _, b in ipairs(vim.api.nvim_list_bufs()) do
+            if vim.api.nvim_buf_is_loaded(b) and vim.bo[b].buftype == "" and vim.bo[b].filetype == "" then
+              vim.bo[b].filetype = vim.filetype.match({ buf = b }) or ""
+            end
+          end
         end,
       })
       -- Close explorer before saving sessions so zombie buffers aren't restored

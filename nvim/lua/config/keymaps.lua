@@ -1,13 +1,17 @@
 local map = vim.keymap.set
 
+map("i", "<C-h>", "<Left>")
+map("i", "<C-j>", "<Down>")
+map("i", "<C-k>", "<Up>")
+map("i", "<C-l>", "<Right>")
+
 local function rename_symbol()
     return ":IncRename " .. vim.fn.expand("<cword>")
 end
 
--- Clear search highlights with Esc or <leader>nh
--- Translate terminal CSI u Shift+Enter (\x1b[13;2u) to <S-CR>
-map({ "n", "i", "c", "t", "v" }, "<Esc>[13;2u", "<S-CR>", { remap = true, desc = "Shift-Enter CSI u remap" })
-
+-- Clear search highlights with Esc or <leader>nh.
+-- Do not map <Esc>[13;2u. Nvim already decodes WezTerm's Shift-Enter sequence
+-- as <S-CR>; an insert-mode mapping makes every <Esc> wait 'timeoutlen'.
 map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlights" })
 map("n", "<leader>nh", "<cmd>nohlsearch<CR>", { desc = "Clear search highlights" })
 map("n", "n", "nzzzv<cmd>lua require('hlslens').start()<cr>", { desc = "Next search result centered" })

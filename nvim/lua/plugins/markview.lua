@@ -4,7 +4,6 @@ return {
   dependencies = {
     "nvim-treesitter/nvim-treesitter",
     "nvim-mini/mini.nvim",
-    "gunasekar/markview-smart-tables.nvim",
   },
   opts = function()
     local presets = require("markview.presets")
@@ -18,14 +17,6 @@ return {
         tables = presets.tables.rounded,
         block_quotes = presets.block_quotes.obsidian,
         checkboxes = presets.checkboxes.nerd,
-      },
-      renderers = {
-        markdown_table = function(buffer, item)
-          local ok, smart_tables = pcall(require, "markview-smart-tables")
-          if ok then
-            smart_tables.render(buffer, item)
-          end
-        end,
       },
       markdown_inline = {
         tags = {

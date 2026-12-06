@@ -61,7 +61,7 @@ local function run()
     check("gr", has_map("n", "gr"))
     check("<C-h>", has_map("n", "<C-h>"))
     check("<leader>x", has_map("n", "<leader>x"))
-    check("shift-enter csi-u mapping", has_map("n", "<Esc>[13;2u"))
+    check("insert <Esc> is not a mapping prefix", vim.fn.mapcheck("\27", "i") == "")
 
     local fff_conf = require("fff.conf").get()
     local tab_keys = fff_conf and fff_conf.keymaps and fff_conf.keymaps.select_tab

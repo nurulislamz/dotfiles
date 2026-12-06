@@ -73,7 +73,10 @@ return {
             signature = { enabled = true },
             cmdline = {
                 keymap = { preset = "cmdline" },
-                completion = { menu = { auto_show = true } },
+                completion = {
+                    menu = { auto_show = true },
+                    list = { selection = { preselect = false } },
+                },
                 sources = function()
                     local cmdtype = vim.fn.getcmdtype()
                     if cmdtype == "/" or cmdtype == "?" then return { "buffer" } end
