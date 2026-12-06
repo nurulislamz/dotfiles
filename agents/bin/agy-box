@@ -38,13 +38,16 @@ if [ "${1:-}" = "add" ] || [ "${1:-}" = "new" ] || [ "${1:-}" = "create" ]; then
            "$HOME/.local/state/openusage"
 
 
-  # Sync global workflows, skills, agents, and rules if available on host
-  for src in workflows global_workflows skills agents rules; do
+  # Sync global workflows, skills, agents, rules, and hooks if available on host
+  for src in workflows global_workflows skills agents rules hooks; do
     if [ -d "$HOME/.gemini/config/$src" ]; then
       mkdir -p "$PROFILE_DIR/.gemini/config/$src"
       cp -rn "$HOME/.gemini/config/$src"/. "$PROFILE_DIR/.gemini/config/$src/" 2>/dev/null || true
     fi
   done
+  if [ -f "$HOME/.gemini/config/hooks.json" ]; then
+    cp -n "$HOME/.gemini/config/hooks.json" "$PROFILE_DIR/.gemini/config/hooks.json" 2>/dev/null || true
+  fi
   if [ -d "$HOME/.gemini/antigravity-cli/builtin" ]; then
     mkdir -p "$PROFILE_DIR/.gemini/antigravity-cli/builtin"
     cp -rn "$HOME/.gemini/antigravity-cli/builtin"/. "$PROFILE_DIR/.gemini/antigravity-cli/builtin/" 2>/dev/null || true
@@ -141,13 +144,16 @@ fi
 mkdir -p "$PROFILE_DIR/.gemini/antigravity-cli" "$HOME/.local/state/openusage"
 
 
-# Re-sync global skills, workflows, agents, and rules into the box on every launch
-for src in workflows global_workflows skills agents rules; do
+# Re-sync global skills, workflows, agents, rules, and hooks into the box on every launch
+for src in workflows global_workflows skills agents rules hooks; do
   if [ -d "$HOME/.gemini/config/$src" ]; then
     mkdir -p "$PROFILE_DIR/.gemini/config/$src"
     cp -ru "$HOME/.gemini/config/$src"/. "$PROFILE_DIR/.gemini/config/$src/" 2>/dev/null || true
   fi
 done
+if [ -f "$HOME/.gemini/config/hooks.json" ]; then
+  cp -u "$HOME/.gemini/config/hooks.json" "$PROFILE_DIR/.gemini/config/hooks.json" 2>/dev/null || true
+fi
 if [ -d "$HOME/.gemini/antigravity-cli/builtin" ]; then
   mkdir -p "$PROFILE_DIR/.gemini/antigravity-cli/builtin"
   cp -ru "$HOME/.gemini/antigravity-cli/builtin"/. "$PROFILE_DIR/.gemini/antigravity-cli/builtin/" 2>/dev/null || true
@@ -156,6 +162,9 @@ if [ -f "$HOME/.config/agents/AGENTS.md" ]; then
   mkdir -p "$PROFILE_DIR/.gemini/config/rules"
   ln -sf "$HOME/.config/agents/AGENTS.md" "$PROFILE_DIR/.gemini/config/rules/session-tasks.md"
 fi
+
+mkdir -p "$HOME/.gemini/antigravity-cli/annotations" "$PROFILE_DIR/.gemini/antigravity-cli/annotations"
+export HERDR_AGENT=agy
 
 # Prefer an explicit BWRAP_BIN (tests), then distro bwrap: on Ubuntu 24.04+
 # Homebrew bwrap lacks the AppArmor profile and fails with
@@ -194,8 +203,10 @@ exec "$BWRAP_BIN" \
   --bind "$HOME" "$HOME" \
   "${RUNTIME_BIND[@]}" \
   --bind "$PROFILE_DIR/.gemini" "$HOME/.gemini" \
+  --bind "$HOME/.gemini/antigravity-cli/annotations" "$HOME/.gemini/antigravity-cli/annotations" \
   --bind "$HOME/.local/state/openusage" "$HOME/.local/state/openusage" \
   --setenv HOME "$HOME" \
   --setenv AGY_ACCOUNT "$ACCOUNT" \
+  --setenv HERDR_AGENT agy \
   --chdir "$PWD" \
   agy --dangerously-skip-permissions "$@"
