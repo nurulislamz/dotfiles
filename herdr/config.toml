@@ -3,6 +3,18 @@ onboarding = false
 [ui]
 status_indicators = "symbols"
 confirm_close = false
+prompt_new_tab_name = false
+
+[ui.sidebar.agents]
+rows = [
+  ["state_icon", { token = "terminal_title_stripped", bold = true }],
+]
+
+[ui.sidebar.spaces]
+rows = [
+  ["state_icon", "workspace", "branch", "git_status"],
+  [{ token = "$topic", bold = true, dim = false }],
+]
 
 [ui.sound]
 enabled = true
@@ -53,3 +65,35 @@ command = "$HOME/.local/bin/herdr-nav up ctrl+k"
 key = "ctrl+l"
 type = "shell"
 command = "$HOME/.local/bin/herdr-nav right ctrl+l"
+
+[[keys.command]]
+key = "alt+k"
+type = "shell"
+command = "$HOME/.local/bin/herdr-scroll up alt+k"
+
+[[keys.command]]
+key = "alt+j"
+type = "shell"
+command = "$HOME/.local/bin/herdr-scroll down alt+j"
+
+[[keys.command]]
+key = "alt+shift+k"
+type = "shell"
+command = "HERDR_SCROLL_LINES=4 $HOME/.local/bin/herdr-scroll up alt+K"
+
+[[keys.command]]
+key = "alt+shift+j"
+type = "shell"
+command = "HERDR_SCROLL_LINES=4 $HOME/.local/bin/herdr-scroll down alt+J"
+
+[[keys.command]]
+key = "prefix+!"
+type = "shell"
+command = "herdr pane move \"$(herdr pane current | jq -r .result.pane.pane_id)\" --new-tab --focus"
+description = "break pane to tab"
+
+[[keys.command]]
+key = "prefix+t"
+type = "plugin_action"
+command = "local.session-menu.open"
+description = "session menu"
