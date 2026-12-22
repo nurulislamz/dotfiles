@@ -113,6 +113,7 @@ def install():
         ".config/zed/keymap.json": "zed/keymap.json",
         ".config/zed/tasks.json": "zed/tasks.json",
         ".config/herdr/config.toml": "herdr/config.toml",
+        ".claude/keybindings.json": "claude/keybindings.json",
     }
     for target in (
         ".codex/AGENTS.md", ".claude/AGENTS.md", ".config/opencode/AGENTS.md",

@@ -68,6 +68,7 @@ class RestoreTests(unittest.TestCase):
             self.assertEqual((home / ".local/bin/sesh-switch").resolve(), ROOT / "tmux/sesh-switch.sh")
             self.assertEqual((home / ".local/bin/herdr-nav").resolve(), ROOT / "herdr/nav.sh")
             self.assertEqual((home / ".local/bin/herdr-scroll").resolve(), ROOT / "herdr/scroll.sh")
+            self.assertEqual((home / ".claude/keybindings.json").resolve(), ROOT / "claude/keybindings.json")
             self.assertTrue(os.access(home / ".local/bin/sesh-switch", os.X_OK))
             self.assertTrue(os.access(home / ".local/bin/herdr-scroll", os.X_OK))
             backups = list((home / ".local/state/vsvimsettings/backups").iterdir())

@@ -1,0 +1,13 @@
+{
+  "bindings": [
+    {
+      "context": "Scroll",
+      "bindings": {
+        "alt+j": "scroll:lineDown",
+        "alt+k": "scroll:lineUp",
+        "alt+shift+j": "scroll:halfPageDown",
+        "alt+shift+k": "scroll:halfPageUp"
+      }
+    }
+  ]
+}
