@@ -153,3 +153,4 @@ if [ -f /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh ]; th
   bindkey -M viins '^@' autosuggest-accept
   bindkey -M viins '^F' autosuggest-accept
 fi
+alias claude='claude --allow-dangerously-skip-permissions'
