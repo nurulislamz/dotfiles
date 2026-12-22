@@ -23,6 +23,7 @@ enabled = true
 [keys]
 prefix = "ctrl+a"
 detach = "prefix+d"
+goto = ["prefix+g", "prefix+a"]
 settings = "prefix+shift+s"
 workspace_picker = ["prefix+w", "prefix+s"]
 rename_workspace = ["prefix+shift+w", "prefix+$", "prefix+shift+r"]
