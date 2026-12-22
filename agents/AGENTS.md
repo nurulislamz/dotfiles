@@ -43,7 +43,9 @@ The dotfiles repo is the source for these rules, Neovim, tmux, WezTerm, Zed and 
 
 ## Worktrees
 
-Always place git worktrees under `.worktrees/` (e.g., `.worktrees/<feature-name>`), never under `.claude/worktrees/` or other paths.
+Every git worktree goes in `.worktrees/<name>` at the root of the main checkout of the repository it belongs to. Never put one inside another worktree, another repository, `.claude/worktrees/`, or a home or temp folder.
+
+If a tool has its own default folder, give it this path. If it cannot take a path, use `git worktree add .worktrees/<name>` from that root instead.
 
 ## Precedence
 
