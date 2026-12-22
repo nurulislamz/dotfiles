@@ -595,8 +595,8 @@ bind-key s run-shell -b "$HOME/.local/bin/sesh-switch" #!important
 bind x kill-pane
 
 # join-pane: pull a pane FROM another window / send current pane TO another window
-bind < command-prompt -p "join pane from:" "join-pane -h -s '%%'"
-bind > command-prompt -p "send pane to:" "join-pane -h -t '%%'"
+bind < command-prompt -1 -p "join window number:" "join-pane -h -s ':%%'"
+bind > command-prompt -1 -p "send pane to window number:" "join-pane -h -t ':%%'"
 
 # swap window left/right with { and }
 bind -r '{' swap-window -t -1 \; select-window -t -1
@@ -720,6 +720,9 @@ unbind-key . #!important
 setw -g window-status-separator ' ' #!important
 setw -g window-status-format '#[fg=#313244,bg=#1e1e2e]#[fg=#cdd6f4,bg=#313244] #I #[fg=#cdd6f4,bg=#45475a] #W#{?#{||:#{window_bell_flag},#{window_zoomed_flag}}, ,}#{?window_bell_flag,!,}#{?window_zoomed_flag,Z,} #[fg=#45475a,bg=#1e1e2e]' #!important
 setw -g window-status-current-format '#[fg=#89b4fa,bg=#1e1e2e]#[fg=#1e1e2e,bg=#89b4fa,bold] #I #[fg=#1e1e2e,bg=#cba6f7,bold] #W#{?#{||:#{window_bell_flag},#{window_zoomed_flag}}, ,}#{?window_bell_flag,!,}#{?window_zoomed_flag,Z,} #[fg=#cba6f7,bg=#1e1e2e]' #!important
+
+# Any other value beeps on every window switch, because the window you leave redraws.
+set -g activity-action none
 
 # Pane titles only when a window has 2+ panes.
 set -g pane-border-status off
