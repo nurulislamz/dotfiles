@@ -25,7 +25,11 @@ return {
           return request(url, params)
         end
       end
-      require("leetcode_chrome").setup()
+      if vim.fn.has("mac") == 1 then
+        require("leetcode_chrome").setup()
+      elseif vim.fn.has("wsl") == 1 then
+        require("leetcode_wsl").setup()
+      end
       require("leetcode").setup(opts)
     end,
     opts = {

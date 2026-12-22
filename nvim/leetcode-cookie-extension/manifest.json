@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "LeetCode Cookie to clipboard",
+  "version": "1.0",
+  "description": "Copies the leetcode.com session cookie to the clipboard for leetcode.nvim sign-in.",
+  "permissions": ["cookies", "offscreen"],
+  "host_permissions": ["https://leetcode.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Copy LeetCode cookie" }
+}
