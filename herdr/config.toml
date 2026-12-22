@@ -30,6 +30,8 @@ rename_workspace = ["prefix+shift+w", "prefix+$", "prefix+shift+r"]
 reload_config = ""
 previous_workspace = "prefix+("
 next_workspace = "prefix+)"
+previous_tab = ["prefix+p", "alt+shift+h"]
+next_tab = ["prefix+n", "alt+shift+l"]
 rename_tab = ["prefix+shift+t", "prefix+comma"]
 close_tab = ["prefix+shift+x", "prefix+&"]
 move_tab_previous = "prefix+{"
@@ -93,6 +95,14 @@ key = "prefix+!"
 type = "shell"
 command = "herdr pane move \"$(herdr pane current | jq -r .result.pane.pane_id)\" --new-tab --focus"
 description = "break pane to tab"
+
+[[keys.command]]
+key = "prefix+>"
+type = "popup"
+command = '''bash -c 'read -rsn1 -p "Send pane to tab number: " n; [[ $n == [1-9] ]] || exit 0; { t=$(herdr tab list --workspace "${HERDR_ACTIVE_PANE_ID%%:*}" | jq -er ".result.tabs[$n-1].tab_id") && herdr pane move "$HERDR_ACTIVE_PANE_ID" --tab "$t" --split right --focus >/dev/null; } || read -rsn1 -p "Could not move the pane. Press any key."' '''
+width = 50
+height = 5
+description = "send pane to tab number"
 
 [[keys.command]]
 key = "prefix+t"
